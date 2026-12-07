@@ -1,0 +1,9 @@
+shell-integration="zsh"
+
+macos-secure-input-indication="true"
+macos-option-as-alt="true"
+
+theme="Nord"
+
+font-family="JetBrainsMono Nerd Font"
+font-size="11"

@@ -1,0 +1,2 @@
+cask codex cli codex
+cask chatgpt app ChatGPT

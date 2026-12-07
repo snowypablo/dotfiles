@@ -1,0 +1,83 @@
+{
+  "semantic_tokens": "off",
+  "disable_ai": true,
+  "debugger": {
+    "button": false
+  },
+  "outline_panel": {
+    "button": false
+  },
+  "collaboration_panel": {
+    "button": false
+  },
+  "search": {
+    "button": false
+  },
+  "agent": {
+    "button": false,
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "edit_predictions": {
+    "allow_data_collection": "no"
+  },
+  "vim_mode": true,
+  "vim": {
+    "show_edit_predictions_in_normal_mode": true,
+    "default_mode": "normal"
+  },
+  "git": {
+    "inline_blame": {
+      "show_commit_summary": true
+    }
+  },
+  "completions": {
+    "lsp_fetch_timeout_ms": 0
+  },
+  "prettier": {
+    "allowed": true
+  },
+  "icon_theme": "Catppuccin Mocha",
+  "project_panel": {
+    "dock": "left"
+  },
+  "terminal": {
+    "flexible": true,
+    "dock": "right",
+    "default_width": 400.0,
+    "shell": {
+      "with_arguments": {
+        "program": "sh",
+        "args": [
+          "-c",
+          "if command -v tmux >/dev/null 2>&1; then exec tmux new-session -A -s \"$(basename \"$PWD\")\"; fi; exec \"${SHELL:-/bin/sh}\" -l"
+        ]
+      }
+    },
+    "detect_venv": {
+      "on": {
+        "directories": [
+          ".env",
+          "env",
+          ".venv",
+          "venv"
+        ],
+        "activate_script": "default"
+      }
+    }
+  },
+  "cli_default_open_behavior": "new_window",
+  "base_keymap": "Cursor",
+  "ui_font_size": 16,
+  "buffer_font_size": 12.0,
+  "theme": "Nord Dark",
+  "file_types": {
+    "Dockerfile": [
+      "Dockerfile*"
+    ]
+  },
+  "auto_install_extensions": {
+    "catppuccin-icons": true,
+    "nord": true
+  }
+}

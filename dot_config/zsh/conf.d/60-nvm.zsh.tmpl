@@ -1,0 +1,42 @@
+{{- if dig "features" "node" false . }}
+export NVM_DIR="${XDG_DATA_HOME}/nvm"
+
+# Load NVM on the first Node command to keep shell startup quick.
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+  _load_nvm() {
+    # Remove the wrappers before handing the command to NVM.
+    unfunction _load_nvm nvm node npm npx corepack yarn 2>/dev/null
+    source "$NVM_DIR/nvm.sh"
+  }
+
+  nvm() {
+    _load_nvm
+    nvm "$@"
+  }
+
+  node() {
+    _load_nvm
+    node "$@"
+  }
+
+  npm() {
+    _load_nvm
+    npm "$@"
+  }
+
+  npx() {
+    _load_nvm
+    npx "$@"
+  }
+
+  corepack() {
+    _load_nvm
+    corepack "$@"
+  }
+
+  yarn() {
+    _load_nvm
+    yarn "$@"
+  }
+fi
+{{- end }}

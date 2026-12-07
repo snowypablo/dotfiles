@@ -1,0 +1,40 @@
+scripts
+install.sh
+packages
+README.md
+
+{{- if not (dig "features" "ghostty" false .) }}
+.config/ghostty
+{{- end }}
+{{- if not (dig "features" "tmux" false .) }}
+.config/tmux
+{{- end }}
+{{- $home := .chezmoi.homeDir }}
+{{- $nix := dig "features" "nix" false . }}
+{{- $terminal := dig "features" "terminalTools" false . }}
+{{- $zed := dig "features" "zed" false . }}
+
+{{- /* A create_ entry can replace a symlink, so skip existing targets. */}}
+{{- range $dir, $config := dict
+    ".config/direnv" (dict "enabled" (and $nix $terminal) "files" (list "direnvrc"))
+    ".config/htop" (dict "enabled" $terminal "files" (list "htoprc"))
+    ".config/zed" (dict "enabled" $zed "files" (list "keymap.json" "settings.json")) }}
+{{- if $config.enabled }}
+{{- $existingDir := lstat (joinPath $home $dir) }}
+{{- if and $existingDir (not $existingDir.isDir) }}
+{{ $dir }}
+{{- else }}
+{{- range $config.files }}
+{{- if lstat (joinPath $home $dir .) }}
+{{ $dir }}/{{ . }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- else }}
+{{ $dir }}
+{{- end }}
+{{- end }}
+{{- $nixShellHook := ".config/zsh/conf.d/53-nix-your-shell.zsh" }}
+{{- if or (not $nix) (lstat (joinPath $home $nixShellHook)) }}
+{{ $nixShellHook }}
+{{- end }}

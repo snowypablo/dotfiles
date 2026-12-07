@@ -1,0 +1,8 @@
+zsh
+fzf
+direnv
+zoxide
+ripgrep
+jq
+htop
+shellcheck

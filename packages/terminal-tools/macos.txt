@@ -1,0 +1,12 @@
+formula zsh
+formula fzf
+formula direnv
+formula zoxide
+formula ripgrep
+formula jq
+formula htop
+formula hyperfine
+formula git-filter-repo
+formula gh
+formula shellcheck
+formula xz

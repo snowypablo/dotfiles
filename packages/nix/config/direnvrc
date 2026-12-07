@@ -1,0 +1,10 @@
+for nix_direnv_profile in \
+  "$HOME/.nix-profile" \
+  "${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/nix-profile"; do
+  nix_direnv_rc="$nix_direnv_profile/share/nix-direnv/direnvrc"
+  if [ -r "$nix_direnv_rc" ]; then
+    source "$nix_direnv_rc"
+    break
+  fi
+done
+unset nix_direnv_profile nix_direnv_rc
