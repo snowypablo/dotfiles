@@ -2,7 +2,7 @@
 set -eu
 
 repo_url=https://github.com/snowypablo/dotfiles.git
-release=v1.0.4
+release=v1.0.5
 source_dir=${DOTFILES_BOOTSTRAP_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/chezmoi}
 
 log() {

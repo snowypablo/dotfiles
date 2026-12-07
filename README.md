@@ -5,13 +5,14 @@
 Run this in Terminal.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/snowypablo/dotfiles/v1.0.4/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/snowypablo/dotfiles/v1.0.5/install.sh | sh
 ```
 
 The script opens the Apple Command Line Tools installer if needed, clones
 the public release into `$HOME/.local/share/chezmoi`, then starts the interactive
 installer. The macOS setup may ask you to approve Apple or Homebrew prompts.
-It does not require a GitHub sign-in.
+The installer loads Homebrew as soon as it is ready, so setup continues in the
+same Terminal session. It does not require a GitHub sign-in.
 
 The defaults install the terminal tools, Zinit, tmux, Zed, Nix, Rust, uv,
 OrbStack, Ghostty and its font, Bitwarden Desktop, Claude Desktop and CLI,

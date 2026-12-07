@@ -61,7 +61,10 @@ load_brew_env() {
     export DOTFILES_BREW_BIN
   fi
 
-  eval "$("$brew_bin" shellenv)"
+  # Homebrew may infer the login shell, but this installer runs in sh.
+  brew_environment=$("$brew_bin" shellenv sh) ||
+    fail 'could not read the Homebrew shell environment'
+  eval "$brew_environment" || fail 'could not load the Homebrew shell environment'
 
   if brew_prefix=$(detect_brew_prefix 2>/dev/null); then
     DOTFILES_BREW_PREFIX=$brew_prefix
