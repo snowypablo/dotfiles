@@ -5,11 +5,12 @@
 Run this in Terminal.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/snowypablo/dotfiles/v1.0.5/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/snowypablo/dotfiles/v1.0.6/install.sh | sh
 ```
 
 The script opens the Apple Command Line Tools installer if needed, clones
-the public release into `$HOME/.local/share/chezmoi`, then starts the interactive
+the public repo into `$HOME/.local/share/chezmoi`, checks out the pinned release
+on a local `main` branch that tracks `origin/main`, then starts the interactive
 installer. The macOS setup may ask you to approve Apple or Homebrew prompts.
 The installer loads Homebrew as soon as it is ready, so setup continues in the
 same Terminal session. It does not require a GitHub sign-in.
@@ -41,6 +42,10 @@ The [terminal utilities](packages/terminal-tools) include an htop preset for
 new profiles.
 
 ## Rerun or use an existing checkout
+
+The command above can also reconnect a clean checkout from an earlier bootstrap
+that is still on a detached release tag. After setup, `chezmoi update` pulls
+changes from `origin/main` and applies the updated dotfiles.
 
 Run `/bin/sh ./install.sh` in the checkout to change your selections. The installer
 shows a plan before applying your choices with chezmoi. To automate it, pass
