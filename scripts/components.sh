@@ -1,6 +1,7 @@
 #!/bin/sh
 
-FEATURE_KEYS='terminalTools zinit tmux zed nix rust uv node containerTools foundry wasm orbstack ghostty claude codex bitwarden setDefaultShell'
+REQUIRED_ANSWER_KEYS='terminalTools zinit tmux zed nix rust uv node containerTools foundry wasm orbstack ghostty claude codex bitwarden setDefaultShell'
+FEATURE_KEYS="$REQUIRED_ANSWER_KEYS rectangle"
 
 feature_set() {
   eval "FEATURE_$1=$2"
@@ -28,12 +29,14 @@ set_feature_defaults() {
   feature_set wasm false
   feature_set orbstack true
   feature_set ghostty true
+  feature_set rectangle false
 
   # Keep AI tools and Bitwarden opt-in on Ubuntu for headless machines.
   if [ "$DOTFILES_OS" = macos ]; then
     feature_set claude true
     feature_set codex true
     feature_set bitwarden true
+    feature_set rectangle true
   else
     feature_set claude false
     feature_set codex false
@@ -47,6 +50,9 @@ load_answers_file() {
   answers_file=$1
   [ -f "$answers_file" ] || fail "answers file not found: $answers_file"
   ANSWER_KEYS_LOADED=
+
+  # Existing answers files keep their app selections unless they opt in.
+  feature_set rectangle false
 
   while IFS='=' read -r answer_key answer_value; do
     case "$answer_key" in
@@ -68,11 +74,10 @@ load_answers_file() {
     esac
   done < "$answers_file"
 
-  # Unattended runs declare each choice explicitly.
-  for required_key in $FEATURE_KEYS; do
+  for required_key in $REQUIRED_ANSWER_KEYS; do
     case " $ANSWER_KEYS_LOADED " in
       *" $required_key "*) ;;
-      *) fail "answers file must set every feature; missing: $required_key" ;;
+      *) fail "answers file is missing required feature: $required_key" ;;
     esac
   done
 }
@@ -126,9 +131,11 @@ collect_preferences() {
     ui_section 'macOS applications'
     ask_feature orbstack 'Install OrbStack as the container engine?' y
     ask_feature ghostty 'Install Ghostty and JetBrainsMono Nerd Font?' y
+    ask_feature rectangle 'Install Rectangle?' y
   else
     feature_set orbstack false
     feature_set ghostty false
+    feature_set rectangle false
   fi
 
   ui_section 'System configuration'
@@ -139,6 +146,7 @@ resolve_preferences() {
   if [ "$DOTFILES_OS" != macos ]; then
     feature_set orbstack false
     feature_set ghostty false
+    feature_set rectangle false
   fi
 }
 

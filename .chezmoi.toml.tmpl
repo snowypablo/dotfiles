@@ -15,6 +15,7 @@ foundry = {{ promptBool "foundry" false }}
 wasm = {{ promptBool "wasm" false }}
 orbstack = {{ promptBool "orbstack" true }}
 ghostty = {{ promptBool "ghostty" true }}
+rectangle = {{ promptBool "rectangle" (eq .chezmoi.os "darwin") }}
 claude = {{ promptBool "claude" (eq .chezmoi.os "darwin") }}
 codex = {{ promptBool "codex" (eq .chezmoi.os "darwin") }}
 bitwarden = {{ promptBool "bitwarden" (eq .chezmoi.os "darwin") }}

@@ -5,7 +5,7 @@
 Run this in Terminal.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/snowypablo/dotfiles/v1.0.7/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/snowypablo/dotfiles/v1.0.8/install.sh | sh
 ```
 
 The script opens the Apple Command Line Tools installer if needed, clones
@@ -16,8 +16,8 @@ The installer loads Homebrew as soon as it is ready, so setup continues in the
 same Terminal session. It does not require a GitHub sign-in.
 
 The defaults install the terminal tools, Zinit, tmux, Zed, Nix, Rust, uv,
-OrbStack, Ghostty and its font, Bitwarden Desktop, Claude Desktop and CLI,
-and ChatGPT Desktop with the Codex CLI. Node, Foundry, and WebAssembly tools
+OrbStack, Ghostty and its font, Rectangle, Bitwarden Desktop, Claude Desktop and
+CLI, and ChatGPT Desktop with the Codex CLI. Node, Foundry, and WebAssembly tools
 are optional.
 
 ## Package layout
@@ -49,7 +49,8 @@ changes from `origin/main` and applies the updated dotfiles.
 
 Run `/bin/sh ./install.sh` in the checkout to change your selections. The installer
 shows a plan before applying your choices with chezmoi. To automate it, pass
-`--answers FILE --yes` with every key from [the component list](scripts/components.sh).
+`--answers FILE --yes` with the required keys in [the component list](scripts/components.sh).
+Include `rectangle=true` to install Rectangle in an unattended run.
 
 On Ubuntu, clone the public repository over HTTPS and run `/bin/sh ./install.sh`.
 The one-line command above is for macOS.

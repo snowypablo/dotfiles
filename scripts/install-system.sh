@@ -15,7 +15,7 @@ selected_package_components() {
     printf '%s\n' base
   fi
 
-  for package_component in terminalTools tmux zed containerTools wasm ghostty claude codex orbstack bitwarden; do
+  for package_component in terminalTools tmux zed containerTools wasm ghostty claude codex orbstack rectangle bitwarden; do
     feature_enabled "$package_component" || continue
     [ -s "$(package_manifest "$package_component")" ] || continue
 
