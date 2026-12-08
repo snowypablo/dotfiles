@@ -5,7 +5,7 @@
 Run this in Terminal.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/snowypablo/dotfiles/v1.0.6/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/snowypablo/dotfiles/v1.0.7/install.sh | sh
 ```
 
 The script opens the Apple Command Line Tools installer if needed, clones

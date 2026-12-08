@@ -74,13 +74,14 @@ install_macos_packages() {
   ensure_homebrew
   load_brew_env
 
-  while IFS=' ' read -r package_kind package_name; do
+  # Keep the package list separate from input used by Homebrew and cask installers.
+  while IFS=' ' read -r package_kind package_name <&3; do
     ui_step "Installing $package_name"
     case "$package_kind" in
       formula) "$DOTFILES_BREW_BIN" install "$package_name" ;;
       cask) "$DOTFILES_BREW_BIN" install --cask "$package_name" ;;
-    esac
-  done <<EOF
+    esac 3<&-
+  done 3<<EOF
 $macos_packages
 EOF
 }

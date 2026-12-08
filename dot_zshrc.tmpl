@@ -38,10 +38,23 @@ ZINIT_HOME="${XDG_DATA_HOME}/zinit/zinit.git"
 if [[ -r "$ZINIT_HOME/zinit.zsh" ]]; then
   source "$ZINIT_HOME/zinit.zsh"
 
+  pure_dir="$ZINIT[PLUGINS_DIR]/sindresorhus---pure"
+  if [[ -r "$pure_dir/async.zsh" && -r "$pure_dir/pure.zsh" ]]; then
+    zinit ice pick"async.zsh" src"pure.zsh"
+    zinit light sindresorhus/pure
+  else
+    # Allow chezmoi update to restore Pure before an older checkout is moved.
+    pure_dir="$ZINIT_HOME/plugins/sindresorhus---pure"
+    if [[ -r "$pure_dir/async.zsh" && -r "$pure_dir/pure.zsh" ]]; then
+      source "$pure_dir/async.zsh"
+      source "$pure_dir/pure.zsh"
+    fi
+  fi
+  unset pure_dir
+
   # Check for the pinned plugins before asking Zinit to load them.
   zinit_plugins_ready=1
   for zinit_plugin in \
-    sindresorhus/pure \
     zdharma-continuum/fast-syntax-highlighting \
     zsh-users/zsh-autosuggestions \
     zsh-users/zsh-completions \
@@ -50,9 +63,6 @@ if [[ -r "$ZINIT_HOME/zinit.zsh" ]]; then
   done
 
   if (( zinit_plugins_ready )); then
-    zinit ice pick"async.zsh" src"pure.zsh"
-    zinit light sindresorhus/pure
-
     zinit wait lucid light-mode for \
       atinit"zicompinit; zicdreplay" \
       zdharma-continuum/fast-syntax-highlighting \
@@ -67,6 +77,7 @@ fi
 # Use Zsh's built-in completion when Zinit or its plugins are missing.
 if (( ! zinit_plugins_ready )); then
   autoload -Uz compinit
+  mkdir -p "$XDG_CACHE_HOME/zsh"
   compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 fi
 unset zinit_plugins_ready

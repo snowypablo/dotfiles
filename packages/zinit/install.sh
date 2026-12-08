@@ -11,8 +11,8 @@ FZF_TAB_COMMIT=24105b15714bfec37989ed5c5b6e60f572253019
 install_zinit() {
   feature_enabled zinit || return 0
 
-  zinit_dir=${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git
-  pinned_checkout "$zinit_dir" https://github.com/zdharma-continuum/zinit.git "$ZINIT_COMMIT" Zinit
+  zinit_dir=${XDG_DATA_HOME:-$HOME/.local/share}/zinit
+  zinit_plugins_dir=$zinit_dir/plugins
 
   for zinit_plugin in \
     "sindresorhus/pure|$PURE_COMMIT" \
@@ -23,9 +23,24 @@ install_zinit() {
     zinit_plugin_name=${zinit_plugin%%|*}
     zinit_plugin_commit=${zinit_plugin#*|}
     zinit_plugin_path=${zinit_plugin_name%/*}---${zinit_plugin_name#*/}
-    pinned_checkout "${zinit_dir}/plugins/$zinit_plugin_path" \
-      "https://github.com/$zinit_plugin_name.git" "$zinit_plugin_commit" "$zinit_plugin_name"
+    zinit_plugin_url=https://github.com/$zinit_plugin_name.git
+    zinit_plugin_target=$zinit_plugins_dir/$zinit_plugin_path
+    legacy_plugin=$zinit_dir/zinit.git/plugins/$zinit_plugin_path
+
+    # Older installs placed these checkouts inside Zinit's own Git repo.
+    if [ ! -e "$zinit_plugin_target" ] && [ ! -L "$zinit_plugin_target" ] &&
+      [ -d "$legacy_plugin/.git" ] && [ ! -L "$legacy_plugin" ] &&
+      [ "$(git -C "$legacy_plugin" remote get-url origin 2>/dev/null || true)" = "$zinit_plugin_url" ] &&
+      legacy_status=$(git -C "$legacy_plugin" status --porcelain) && [ -z "$legacy_status" ]; then
+      mkdir -p "$zinit_plugins_dir"
+      mv "$legacy_plugin" "$zinit_plugins_dir/"
+    fi
+
+    pinned_checkout "$zinit_plugin_target" "$zinit_plugin_url" "$zinit_plugin_commit" "$zinit_plugin_name"
   done
+
+  rmdir "$zinit_dir/zinit.git/plugins" 2>/dev/null || true
+  pinned_checkout "$zinit_dir/zinit.git" https://github.com/zdharma-continuum/zinit.git "$ZINIT_COMMIT" Zinit
 }
 
 record_zinit_brew_conflicts() {
